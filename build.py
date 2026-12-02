@@ -146,6 +146,7 @@ def layout(path, title, description, body, extra_ld=None, crumbs=None):
 <title>{full_title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{SITE}{path}">
+{'<meta name="robots" content="noindex">' if DRAFT else ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="会計ジロウ">
 <meta property="og:title" content="{full_title}">
