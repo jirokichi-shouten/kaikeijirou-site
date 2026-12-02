@@ -107,6 +107,8 @@ def layout(path, title, description, body, extra_ld=None, crumbs=None):
     """1ページ分の HTML を返す。path は '/faq/' のような公開時のパス。"""
     depth = path.count("/") - 1 if path.endswith(".html") else path.strip("/").count("/") + (1 if path.strip("/") else 0)
     rel = "../" * depth  # 相対パス（ローカル確認でも GitHub Pages でも動く）
+    if path == "/404.html" and not DRAFT:
+        rel = "/"  # 404 はどの深さの URL でも出るので、本番（ドメインの直下）では絶対パスにする
 
     def href(p):
         return rel + p.lstrip("/") if p != "/" else (rel or "./")
@@ -743,7 +745,7 @@ INVOICE = """
 <tr><td>消費税区分</td><td>区分選択のプルダウンメニューで選択</td></tr>
 </table></div>
 <p>ホーム画面の［消費税］から「消費税」画面に移ると、消費税区分ごとの合計金額、その内訳、勘定科目ごとの合計が自動で表示されます。税区分は追加でき、追加した区分ごとにも金額を集計します。免税事業者からの課税仕入れ（10%・8%）の区分は出荷時に登録済みです。</p>
-<p><a href="http://kaikeijirou.com/invoice/会計ジロウインボイス対応説明資料.pdf">インボイス対応の説明資料（PDF）</a></p>
+<p><a href="{{rel}}invoice/会計ジロウインボイス対応説明資料.pdf">インボイス対応の説明資料（PDF）</a></p>
 
 <h2>消費税の確認をアシスト</h2>
 <p>「消費税」画面では、仮払消費税と仮受消費税の税率別の金額が一覧で表示され、そのまま計算書に転記できます。区分名や金額をクリックすると、その金額に含まれる仕訳データが一覧表示され、ダブルクリックで振替伝票を開いて確認できます。総勘定元帳・損益推移表・損益計算書・貸借対照表は、税込表示と税抜表示を瞬時に切り替えられます。簡易課税事業者の方には、本則課税の場合の税額のシミュレーションになります。</p>
@@ -953,6 +955,9 @@ def build():
     pages.append(("/manual/", NEWS[0][1]))
     write("/contact/", layout("/contact/", "お問い合わせ", "会計ジロウについてのお問い合わせ先。", CONTACT, [org_ld], [("/contact/", "お問い合わせ")]))
     pages.append(("/contact/", NEWS[0][1]))
+
+    # 旧サーバーから移したファイル（/invoice/ など）は static/ からそのまま写す
+    shutil.copytree(ROOT / "static", OUT, dirs_exist_ok=True)
 
     # 404
     (OUT / "404.html").write_text(layout("/404.html", "ページが見つかりません", "ページが見つかりません。",
