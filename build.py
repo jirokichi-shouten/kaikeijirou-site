@@ -839,7 +839,10 @@ def update_page(name, u):
 MANUAL = "<h1>マニュアル</h1><p>操作マニュアルはブラウザでそのまま読めます。</p><div class=\"grid\">" + "".join(
     f'<div class="card"><h3>{name}</h3><p>{desc}</p><p><a class="btn primary" href="{{{{rel}}}}{p.strip("/")}/{html}">操作マニュアルを開く</a></p></div>'
     for p, name, html, desc in MANUALS
-) + "</div>"
+) + "</div>" + (
+    '<h2>以前のバージョン</h2>'
+    '<p><a href="{{rel}}dcc4_man/">会計ジロウ法人 v4 マニュアル</a>（操作マニュアルとアップデートの手順。v5 に移る前の確認用）</p>'
+)
 
 CONTACT = f"""
 <h1>お問い合わせ</h1>
