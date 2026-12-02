@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
 SITE = "https://kaikeijirou.com"
-DRAFT = True  # 公開前に False にする（黄色の「下書き」帯を消す）
+DRAFT = False  # True にすると黄色の「下書き」帯と noindex が付く
 
 COMPANY = "株式会社 治郎吉商店"
 COMPANY_URL = "https://www.jirokichi.co.jp/"
