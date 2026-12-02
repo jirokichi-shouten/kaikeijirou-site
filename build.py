@@ -22,6 +22,8 @@ DOWNLOAD_URL = "https://www.jirokichi.co.jp/products/kaikei_jirou/download-2"
 CONTACT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScqUh1YxU6jBtERgcGZXJ2p4Sgpm4iLUefJSl4madWGWTwbLA/viewform"
 SUPPORT_MAIL = "jirosup@jirokichi.jp"
 
+GA_ID = "G-72TS3GHD11"  # Google アナリティクス 4（プロパティ「会計ジロウ（kaikeijirou.com）」）
+
 SHOP = {
     "aoiro": "https://jiroshop.thebase.in/items/14561714",
     "v5": "https://jiroshop.thebase.in/items/139630680",
@@ -96,6 +98,17 @@ OLD_URLS = {
     },
     "cat": {"5": "history/"},
 }
+# アクセス解析。体験版のダウンロードと BASE（購入）へのクリックをイベントとして数える。
+# 下書き（DRAFT）のときは入れない。
+GA_SCRIPT = (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    f"gtag('js',new Date());gtag('config','{GA_ID}');"
+    "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;"
+    f"if(h.indexOf('{DOWNLOAD_URL}')===0)gtag('event','trial_download',{{link_url:h}});"
+    "else if(h.indexOf('https://jiroshop.thebase.in/')===0)gtag('event','shop_click',{link_url:h});});</script>"
+)
+
 OLD_URL_SCRIPT = (
     "<script>(function(){var m=" + json.dumps(OLD_URLS) + ";var q=new URLSearchParams(location.search);"
     "for(var k in m){var v=q.get(k);if(v&&m[k][v]){location.replace('/'+m[k][v]);return;}}"
@@ -156,6 +169,7 @@ def layout(path, title, description, body, extra_ld=None, crumbs=None):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:locale" content="ja_JP">
 <link rel="stylesheet" href="{rel}assets/style.css">
+{"" if DRAFT else GA_SCRIPT}
 {OLD_URL_SCRIPT if path == "/" else ""}
 {"".join(ld)}
 </head>
