@@ -1,0 +1,77 @@
+/* last updated on 2023-06-28 */
+
+#dcc5man_2026 {
+	width: 80%;
+	margin: 0 auto;
+}
+
+p.title1,p.title2,p.title3,p.tag {
+	margin-top: 1em;
+	margin-bottom: 0.5rem;
+}
+p.title1 {
+	font-size: 2rem;
+}
+p.title2 {
+	font-size: 1.2rem;
+}
+p.title3 {
+	font-size: 1.2rem;
+}
+
+p.tag {
+	font-size: 1rem;
+}
+
+p.body {
+	font-size: 1rem;
+}
+
+p.step-body {
+	font-size: 1rem;
+	margin-left: 2rem;
+}
+p.step-body-indent {
+	font-size: 1rem;
+	white-space: pre-wrap;
+}
+
+p.update-tejun {
+	padding-left:2rem;
+	text-indent:-2rem;
+}
+
+
+/* update.html専用 */
+
+/* 本文のマージン設定 */
+body#update {
+	margin: 2em;
+}
+
+/* 文中の画像の表示を2倍に */
+body#update img._idGenObjectAttribute-1 {
+	height: 284px;
+	width: 458px;
+}
+
+body#update img._idGenObjectAttribute-2 {
+	height: 276px;
+	width: 459px;
+}
+
+body#update img._idGenObjectAttribute-3 {
+	height: 216px;
+	width: 390px;
+}
+
+
+/* 見出しと索引の小さい字を拡大 */
+
+p.目次-見出し１, p.目次-見出し２, p.目次-見出し３, p.step-body-indentファイルフォーマット {
+	font-size: 1rem;
+}
+
+p.索引セクションの見出し, p.索引レベル-1 {
+	font-size: 0.8rem;
+}

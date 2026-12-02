@@ -1,0 +1,4 @@
+# build.py が生成する
+public/
+.DS_Store
+__pycache__/
